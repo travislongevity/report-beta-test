@@ -73,7 +73,8 @@ details.rm>summary{list-style:none;cursor:pointer}details.rm>summary::-webkit-de
 details.morehead{margin:0;border-bottom:1px solid var(--line)}details.morehead summary{cursor:pointer;color:var(--muted);font-size:.88rem;padding:.35rem .6rem .35rem 1.9rem}
 details.morehead summary:hover{color:var(--accent)}details.morehead .row.head{padding-left:1.9rem;font-size:1rem}details.morehead .row.head:last-child{border-bottom:0}
 .top{display:flex;gap:.5rem;justify-content:flex-end;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--bg2)}
-.top .label:first-child{margin-right:auto}
+.top span.label{margin-right:auto}
+.top .back{color:var(--accent);text-decoration:underline;font-size:.9rem;white-space:nowrap;margin-right:.6rem}
 .top select,.top .btn{min-height:2.2rem;background:var(--bg);border:1px solid var(--line2);padding:0 .6rem}
 body.in-app .top{display:none}
 body:not(.in-app){--findtop:4rem}
@@ -251,7 +252,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:v
  nav{position:sticky;top:0;z-index:4;display:flex;gap:.1rem;overflow-x:auto;white-space:nowrap;padding:0 .5rem;min-height:0;max-height:none;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
  nav .name{display:none}nav a{flex:0 0 auto;border-left:0;border-bottom:3px solid transparent;padding:.75rem .6rem;font-size:.88rem}nav a.on{border-bottom-color:var(--accent);background:none}
  section{scroll-margin-top:3.4rem}}
-@media(max-width:40rem){.top{flex-wrap:wrap;justify-content:flex-start;padding:.5rem .75rem}.top .label:first-child{flex:1 0 100%;margin:0}
+@media(max-width:40rem){.top{flex-wrap:wrap;justify-content:flex-start;padding:.5rem .75rem}.top span.label{flex:1 0 100%;margin:0}.top .back{flex:1 0 100%;margin:0 0 .2rem}
  main{padding:1rem .9rem 5rem}h1{font-size:1.4rem}.meta{margin-bottom:1.4rem}section{scroll-margin-top:3.4rem;margin-bottom:2.2rem}
  table.map{min-width:0;border-spacing:3px}table.map col.topic{width:31%}table.map th{font-size:.6rem;letter-spacing:0;padding:.3rem .1rem}
  table.map th[scope=row]{font-size:.82rem;padding:.3rem .2rem;overflow-wrap:anywhere}.lg{display:none}.sm{display:inline}
@@ -286,7 +287,7 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:v
 @keyframes anecflash{from{background:var(--line2)}to{background:transparent}}.anec li.anecflash{animation:anecflash 1.6s ease-out}
 @media print{.anec .anecref,.anec .anecfid{border-color:#999}.anec .anecoffer,.anec .anecabout{display:none}}
 </style></head><body>
-<div class="top"><span class="label">Longevity Leap AI Researcher report</span>
+<div class="top"><a class="back" href="./">All longevity reports</a><span class="label">Longevity Leap AI Researcher report</span>
 <label class="label glossw" id="glosswrap" title="Words this report explains are marked with a dotted line. Point at one to read its explanation; that works with the marks off too."><input type="checkbox" id="glosson" checked> Glossary marks</label>
 <label class="label" for="look">Look</label><select id="look"><option value='instrument'>Instrument</option><option value='midnight'>Midnight</option><option value='arcane'>Arcane</option><option value='ember'>Ember</option><option value='forest'>Forest</option><option value='graphite'>Graphite</option><option value='notebook'>Notebook</option><option value='clinic'>Clinic</option><option value='dawn'>Dawn</option></select>
 <button class="btn" id="zout" title="Smaller text">A&minus;</button><button class="btn" id="zin" title="Larger text">A+</button></div>
