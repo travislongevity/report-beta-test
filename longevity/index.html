@@ -22,13 +22,38 @@ a { color: var(--link); }
 .intro { margin: 0 0 1.2rem; }
 #about-these { border-top: 2px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
 #about-these p { margin: 0 0 .7rem; }
+#search { margin: 0 0 1.2rem; }
+#search label { display: block; font-weight: 600; margin: 0 0 .3rem; }
+#search .row { display: flex; gap: .5rem; }
+#q { flex: 1; min-width: 0; font: inherit; padding: .5rem .65rem; border: 1px solid var(--muted); border-radius: .4rem; background: var(--bg); color: var(--fg); }
+#q::-webkit-search-cancel-button { display: none; }
+button { font: inherit; font-size: .9rem; padding: .3rem .7rem; border: 1px solid var(--muted); border-radius: .4rem; background: transparent; color: var(--fg); cursor: pointer; }
+.note { color: var(--muted); font-size: .92rem; margin: .4rem 0 0; }
+mark { background: #ffe58a; color: #1d1d1b; padding: 0 .1em; border-radius: .15em; }
+.rep h2 .n { display: inline; font-weight: 400; margin-left: .5rem; }
+.hit { border-left: 3px solid var(--line); padding-left: .7rem; }
+.hit p { margin: .15rem 0; }
+.hit p.tested { font-weight: 600; }
+.hit p.study, .kind, .src { color: var(--muted); font-size: .9rem; }
+.kind, .src { display: block; }
+.hit a { font-weight: 400; }
+.more { margin: 0 0 .6rem; }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <main>
 <h1>Longevity: what has been tested against each target of ageing</h1>
-<p class="intro">These are 25 reports on the targets of ageing research, listed by target. Each report gathers PubMed studies that tested something against its topic and says what each study found. Choose a report below to open it.</p>
+<p class="intro">These are 25 reports on the targets of ageing research, listed by target. Each report gathers PubMed studies that tested something against its topic and says what each study found. Choose a report below to open it, or search them all.</p>
+<form id="search" role="search" onsubmit="return false">
+<label for="q">Search all 25 reports</label>
+<div class="row"><input id="q" type="search" spellcheck="false" placeholder="for example metformin"><button type="button" id="qclear" hidden>Clear</button></div>
+<p id="qnote" class="note" aria-live="polite">Searches the findings, the summaries and the registered trials of every report.</p>
+</form>
+<div id="results" hidden></div>
+<div id="list">
 <section><h2>Genomic instability</h2><p class="problem">Damage and mutations build up in the DNA of the cell&#x27;s nucleus, and old viral sequences in the genome wake up.</p><ul><li><a href="dna_damage_in_ageing.html">DNA damage in ageing</a><span class="about">Asked about: nicotinamide riboside, nicotinamide mononucleotide, NAD+, caloric restriction, exercise, vitamin C, resveratrol, folate and 7 more</span><span class="n">90 studies read; 23 of them were studies in people that tested something</span></li></ul></section><section><h2>Telomere attrition</h2><p class="problem">The ends of the chromosomes shorten until cells stop dividing.</p><ul><li><a href="telomere_shortening.html">Telomere shortening</a><span class="about">Asked about: TA-65, telomerase gene therapy, danazol, omega-3, vitamin D, exercise, meditation, Mediterranean diet and 10 more</span><span class="n">110 studies read; 50 of them were studies in people that tested something</span></li></ul></section><section><h2>Epigenetic alterations</h2><p class="problem">Cells lose the chemical marks that tell them which genes to use, and with them their identity.</p><ul><li><a href="epigenetic_age.html">Epigenetic age</a><span class="about">Asked about: caloric restriction, omega-3, vitamin D, exercise, metformin, growth hormone, plasma exchange, rapamycin and 16 more</span><span class="n">199 studies read; 64 of them were studies in people that tested something</span></li><li><a href="rejuvenation_of_aged_tissues.html">Rejuvenation of aged tissues</a><span class="about">Asked about: partial reprogramming, heterochronic parabiosis, young plasma, plasma exchange, GDF11, platelet factor 4, klotho, thymus regeneration and 16 more</span><span class="n">259 studies read; 31 of them were studies in people that tested something</span></li></ul></section><section><h2>Splicing dysregulation</h2><p class="problem">The cell cuts and joins its RNA messages wrongly.</p><ul><li><a href="rna_splicing_dysregulation_in_ageing.html">RNA splicing dysregulation in ageing</a><span class="about">Asked about: caloric restriction, exercise, resveratrol, rapamycin, metformin, splicing factors, antisense oligonucleotides, hydrogen sulfide and 3 more</span><span class="n">54 studies read; 5 of them were studies in people that tested something</span></li></ul></section><section><h2>Loss of proteostasis and waste inside cells</h2><p class="problem">Misfolded proteins and waste that cannot be digested build up inside cells.</p><ul><li><a href="loss_of_proteostasis.html">Loss of proteostasis</a><span class="about">Asked about: heat shock proteins, heat therapy, 4-phenylbutyrate, trehalose, spermidine, rapamycin, lithium, tauroursodeoxycholic acid and 7 more</span><span class="n">109 studies read; 7 of them were studies in people that tested something</span></li></ul></section><section><h2>Disabled autophagy</h2><p class="problem">The cell&#x27;s own recycling slows down.</p><ul><li><a href="autophagy_in_ageing.html">Autophagy in ageing</a><span class="about">Asked about: spermidine, rapamycin, caloric restriction, intermittent fasting, exercise, urolithin A, metformin, resveratrol and 8 more</span><span class="n">110 studies read; 15 of them were studies in people that tested something</span></li></ul></section><section><h2>Deposits between cells</h2><p class="problem">Clumps of protein (amyloid) settle between cells, in the brain, heart and elsewhere.</p><ul><li><a href="amyloid_deposits.html">Amyloid deposits</a><span class="about">Asked about: lecanemab, donanemab, aducanumab, gantenerumab, tafamidis, acoramidis, patisiran, antibody-mediated removal and 3 more</span><span class="n">94 studies read; 59 of them were studies in people that tested something</span></li></ul></section><section><h2>Deregulated nutrient sensing</h2><p class="problem">The signals that tell cells to grow (insulin and IGF-1, mTOR) stay too high, and the signal of scarcity (AMPK) too low.</p><ul><li><a href="nutrient_sensing_in_ageing.html">Nutrient sensing in ageing</a><span class="about">Asked about: rapamycin, everolimus, metformin, acarbose, SGLT2 inhibitors, caloric restriction, protein restriction, intermittent fasting and 8 more</span><span class="n">119 studies read; 40 of them were studies in people that tested something</span></li><li><a href="lifespan_in_mammals.html">Lifespan in mammals: the most studied interventions</a><span class="about">Asked about: rapamycin, caloric restriction, methionine restriction, metformin, resveratrol, exercise, growth hormone, klotho</span><span class="n">170 studies read; 2 of them were studies in people that tested something</span></li><li><a href="lifespan_in_mammals_further.html">Lifespan in mammals: further interventions</a><span class="about">Asked about: acarbose, 17-alpha-estradiol, canagliflozin, glycine, captopril, nordihydroguaiaretic acid, astaxanthin, meclizine and 24 more</span><span class="n">257 studies read; 1 of them was a study in people that tested something</span></li></ul></section><section><h2>Mitochondrial dysfunction</h2><p class="problem">The cell&#x27;s power plants make less energy, and damaged ones are not cleared.</p><ul><li><a href="mitochondrial_dysfunction.html">Mitochondrial dysfunction</a><span class="about">Asked about: urolithin A, nicotinamide riboside, nicotinamide mononucleotide, coenzyme Q10, MitoQ, elamipretide, exercise, caloric restriction and 13 more</span><span class="n">149 studies read; 27 of them were studies in people that tested something</span></li></ul></section><section><h2>Mutations in mitochondrial DNA</h2><p class="problem">The small genome inside each mitochondrion collects deletions and mutations.</p><p class="see">See also: <a href="mitochondrial_dysfunction.html">Mitochondrial dysfunction</a></p></section><section><h2>Cellular senescence</h2><p class="problem">Cells that have stopped dividing linger and release signals that harm their neighbours.</p><ul><li><a href="cellular_senescence.html">Cellular senescence</a><span class="about">Asked about: dasatinib, quercetin, fisetin, navitoclax, UBX1325, metformin, rapamycin, CAR T cells and 12 more</span><span class="n">220 studies read; 23 of them were studies in people that tested something</span></li></ul></section><section><h2>Stem cell exhaustion</h2><p class="problem">The stores of cells that renew tissues shrink or stop working.</p><ul><li><a href="stem_cell_exhaustion.html">Stem cell exhaustion</a><span class="about">Asked about: mesenchymal stem cells, young plasma, rapamycin, caloric restriction, fasting, nicotinamide riboside, exercise, GDF11 and 8 more</span><span class="n">110 studies read; 11 of them were studies in people that tested something</span></li></ul></section><section><h2>Loss of cells that are not replaced</h2><p class="problem">Muscle fibres, nerve cells and heart cells are lost and not replaced.</p><ul><li><a href="sarcopenia.html">Sarcopenia</a><span class="about">Asked about: resistance training, protein supplementation, HMB, creatine, vitamin D, testosterone, myostatin inhibitors, omega-3 and 9 more</span><span class="n">130 studies read; 62 of them were studies in people that tested something</span></li></ul></section><section><h2>Altered signals between cells (factors in the blood)</h2><p class="problem">The mix of signals carried in old blood holds tissues back.</p><p class="see">See also: <a href="rejuvenation_of_aged_tissues.html">Rejuvenation of aged tissues</a></p></section><section><h2>Chronic inflammation</h2><p class="problem">A low, constant inflammation settles in with age.</p><ul><li><a href="chronic_inflammation_of_ageing.html">Chronic inflammation of ageing</a><span class="about">Asked about: omega-3, exercise, caloric restriction, Mediterranean diet, canakinumab, colchicine, NLRP3 inhibitors, metformin and 12 more</span><span class="n">150 studies read; 56 of them were studies in people that tested something</span></li></ul></section><section><h2>Immune ageing</h2><p class="problem">The thymus shrinks, fresh T cells become scarce and vaccines work less well.</p><ul><li><a href="immune_ageing.html">Immune ageing</a><span class="about">Asked about: growth hormone, interleukin-7, mTOR inhibitors, FOXN1, keratinocyte growth factor, sex steroid ablation, zinc, vitamin D and 11 more</span><span class="n">105 studies read; 22 of them were studies in people that tested something</span></li></ul></section><section><h2>Dysbiosis</h2><p class="problem">The community of gut microbes loses its balance.</p><ul><li><a href="gut_dysbiosis_in_ageing.html">Gut dysbiosis in ageing</a><span class="about">Asked about: probiotics, prebiotics, fecal microbiota transplantation, Akkermansia, Mediterranean diet, synbiotics, short-chain fatty acids, polyphenols and 7 more</span><span class="n">129 studies read; 38 of them were studies in people that tested something</span></li></ul></section><section><h2>Stiffening of the matrix between cells</h2><p class="problem">Sugar-derived crosslinks and other changes stiffen arteries, skin and other tissues.</p><ul><li><a href="tissue_stiffening_and_glycation_crosslinks.html">Tissue stiffening and glycation crosslinks</a><span class="about">Asked about: alagebrium, aminoguanidine, pyridoxamine, benfotiamine, carnosine, low-AGE diet, aerobic exercise, weight loss and 9 more</span><span class="n">94 studies read; 28 of them were studies in people that tested something</span></li><li><a href="vascular_ageing.html">Vascular ageing</a><span class="about">Asked about: exercise, nitrate, nicotinamide mononucleotide, MitoQ, resveratrol, cocoa flavanols, rapamycin, senolytics and 10 more</span><span class="n">90 studies read; 55 of them were studies in people that tested something</span></li></ul></section><section><h2>Cancer-prone cells</h2><p class="problem">Cells that escape the limits on division become cancers.</p><p class="see">No report on this target.</p></section><section><h2>Weakened adaptation to stress</h2><p class="problem">The body&#x27;s answer to heat, exertion and other mild stress weakens.</p><ul><li><a href="adaptation_to_stress_in_ageing.html">Adaptation to stress in ageing</a><span class="about">Asked about: sauna, cold exposure, exercise, intermittent hypoxia, ischemic preconditioning, intermittent fasting, sulforaphane, hyperbaric oxygen and 6 more</span><span class="n">65 studies read; 7 of them were studies in people that tested something</span></li></ul></section><section><h2>Psychosocial isolation</h2><p class="problem">Loneliness and lasting stress speed decline.</p><ul><li><a href="loneliness_and_social_isolation_in_older_adults.html">Loneliness and social isolation in older adults</a><span class="about">Asked about: social prescribing, group activities, cognitive behavioural therapy, mindfulness, animal-assisted intervention, technology, exercise, volunteering and 4 more</span><span class="n">55 studies read; 34 of them were studies in people that tested something</span></li></ul></section><section><h2>Disrupted daily rhythms</h2><p class="problem">Sleep and the body&#x27;s clocks lose their rhythm.</p><ul><li><a href="circadian_rhythm_disruption_in_ageing.html">Circadian rhythm disruption in ageing</a><span class="about">Asked about: bright light therapy, melatonin, time-restricted eating, exercise, cognitive behavioural therapy for insomnia, orexin antagonists, acoustic stimulation, caloric restriction and 5 more</span><span class="n">65 studies read; 28 of them were studies in people that tested something</span></li></ul></section><section><h2>Failing barriers and blood vessels</h2><p class="problem">The linings of the blood vessels, the gut and the brain&#x27;s barrier let through what they should hold back.</p><p class="see">See also: <a href="vascular_ageing.html">Vascular ageing</a></p></section><section><h2>Decline of hormones and protective factors</h2><p class="problem">Hormones and protective factors such as klotho fall with age.</p><p class="see">See also: <a href="lifespan_in_mammals_further.html">Lifespan in mammals: further interventions</a>, <a href="rejuvenation_of_aged_tissues.html">Rejuvenation of aged tissues</a></p></section><section><h2>Ageing of the ovary</h2><p class="problem">The ovary ages decades before the rest of the body.</p><ul><li><a href="ovarian_ageing.html">Ovarian ageing</a><span class="about">Asked about: rapamycin, coenzyme Q10, DHEA, melatonin, nicotinamide mononucleotide, platelet-rich plasma, growth hormone, stem cells and 6 more</span><span class="n">80 studies read; 30 of them were studies in people that tested something</span></li></ul></section><section><h2>Waste clearance of the brain</h2><p class="problem">The flow that washes waste out of the brain during sleep weakens.</p><ul><li><a href="the_brain_s_waste_clearance.html">The brain&#x27;s waste clearance</a><span class="about">Asked about: sleep, exercise, omega-3, dexmedetomidine, focused ultrasound, gamma stimulation, VEGF-C, aquaporin-4 and 3 more</span><span class="n">58 studies read; 4 of them were studies in people that tested something</span></li></ul></section>
+</div>
 <section id="about-these">
 <h2>About these reports</h2>
 <p>They were made on 6 December 2026 with the program Longevity Leap AI Researcher, from PubMed records. Each study was read by an AI model (Claude Haiku 5.5).</p>
@@ -37,5 +62,76 @@ a { color: var(--link); }
 <p>Nothing here is medical advice.</p>
 </section>
 </main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),q=$('q'),note=$('qnote'),out=$('results'),list=$('list'),clr=$('qclear');
+const HINT=note.textContent,FIRST=5;
+let data=null,loading=null,timer=0;
+// lower case with every letter keeping its length, and every kind of hyphen read as a space, so a mark lands on the right letters
+const norm=s=>{let l=s.toLowerCase();if(l.length!==s.length)l=Array.from(s,c=>{const x=c.toLowerCase();return x.length===c.length?x:c}).join('');return l.replace(/[‐-―−-]/g,' ')};
+function load(){
+ if(!loading)loading=fetch('search.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  d.reports.forEach(rep=>{rep.items=[];
+   rep.summary.forEach(t=>rep.items.push({k:'s',f:[t]}));
+   rep.findings.forEach(a=>{const p=rep.papers[a[0]]||['',''];rep.items.push({k:'f',pmid:a[0],level:d.levels[a[1]],year:p[1],f:[a[2],a[3],a[4],a[5],p[0]]})});
+   rep.trials.forEach(a=>rep.items.push({k:'t',nct:a[0],url:a[1],f:[a[2],a[3],a[4]]}));
+   rep.items.forEach(it=>{it.n=it.f.map(norm);it.all=it.n.join('\n')+'\n'+norm(it.nct||it.pmid||'')})});   // a trial or PubMed number can be typed too
+  data=d});
+ return loading}
+function marked(text,ntext,words){
+ const spans=[];words.forEach(w=>{let i=0,j;while((j=ntext.indexOf(w,i))>=0){spans.push([j,j+w.length]);i=j+w.length}});
+ spans.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const frag=document.createDocumentFragment();let at=0;
+ spans.forEach(([a,b])=>{if(b<=at)return;if(a<at)a=at;if(a>at)frag.append(text.slice(at,a));const m=document.createElement('mark');m.textContent=text.slice(a,b);frag.append(m);at=b});
+ if(at<text.length)frag.append(text.slice(at));return frag}
+const el=(tag,cls,kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;(kids||[]).forEach(k=>e.append(k));return e};
+const has=(n,words)=>words.some(w=>n.includes(w));
+const web=(href,text)=>{const a=el('a','',[text]);a.href=href;a.target='_blank';a.rel='noopener';return a};
+function row(it,words){
+ const li=el('li','hit'),m=i=>marked(it.f[i],it.n[i],words);
+ if(it.k==='s')li.append(el('p','',[m(0)]),el('span','kind',['From the summary of the report']));
+ else if(it.k==='f'){
+  if(it.f[0])li.append(el('p','tested',[m(0)]));
+  li.append(el('p','',[m(1)]));
+  if(it.f[2]&&has(it.n[2],words))li.append(el('p','',[m(2)]));
+  if(it.f[3]&&has(it.n[3],words))li.append(el('p','study',[m(3)]));
+  const src=el('span','src',['Finding, '+it.level+'. ']);if(it.f[4])src.append(m(4),' ');if(it.year)src.append(it.year+'. ');
+  if(/^\d+$/.test(it.pmid))src.append(web('https://pubmed.ncbi.nlm.nih.gov/'+it.pmid+'/','PubMed '+it.pmid));
+  li.append(src)}
+ else{
+  li.append(el('p','tested',[m(0)]));
+  if(it.f[1])li.append(el('p','',[m(1)]));
+  if(it.f[2])li.append(el('p','study',[m(2)]));
+  const src=el('span','src',['Registered trial, not finished. ']);
+  if(it.url.indexOf('https://clinicaltrials.gov/')===0)src.append(web(it.url,(it.nct||'This trial')+' at ClinicalTrials.gov'));
+  li.append(src)}
+ return li}
+function run(){
+ const raw=q.value.trim(),words=[...new Set(raw.split(/\s+/).map(w=>norm(w).trim()).filter(Boolean))];
+ clr.hidden=!q.value;
+ if(raw.length<2){out.hidden=true;out.textContent='';list.hidden=false;note.textContent=raw?'Type at least 2 letters.':HINT;return}
+ if(!data){note.textContent='Loading the text of the reports…';
+  load().then(run,()=>{loading=null;note.textContent='The search could not load. Check the connection, then type again.'});return}
+ const found=[];let total=0;
+ data.reports.forEach(rep=>{const hits=rep.items.filter(it=>words.every(w=>it.all.includes(w)));if(hits.length){found.push({rep,hits});total+=hits.length}});
+ found.sort((a,b)=>b.hits.length-a.hits.length);
+ const count=n=>n+(n===1?' result':' results');
+ out.textContent='';
+ note.textContent=total?count(total)+' in '+found.length+' of the '+data.reports.length+' reports. The report with the most comes first.'
+  :'Nothing found in the '+data.reports.length+' reports. The search matches the letters as typed.';
+ found.forEach(({rep,hits})=>{
+  const a=el('a','',[rep.name]);if(/^[a-z0-9_]+\.html$/.test(rep.file))a.href=rep.file;
+  const ul=el('ul','',hits.slice(0,FIRST).map(it=>row(it,words)));
+  const sec=el('section','rep',[el('h2','',[a,el('span','n',[count(hits.length)])]),ul]);
+  if(hits.length>FIRST){const b=el('button','more',['Show all '+hits.length]);b.type='button';
+   b.addEventListener('click',()=>{hits.slice(FIRST).forEach(it=>ul.append(row(it,words)));b.remove()});sec.append(b)}
+  out.append(sec)});
+ out.hidden=false;list.hidden=true}
+q.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(run,180)});
+q.addEventListener('focus',()=>{load().catch(()=>{loading=null})},{once:true});
+clr.addEventListener('click',()=>{q.value='';run();q.focus()});
+addEventListener('pageshow',()=>{if(q.value)run()});   // coming back from a report, the browser keeps what was typed
+})();
+</script>
 </body>
 </html>
